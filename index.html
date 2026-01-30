@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ATM System</title>
+
+    <!-- EmailJS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+        (function () {
+            emailjs.init("3xPT-xQ-TF8ybg7H_");  // ← put your EmailJS PUBLIC KEY here
+        })();
+    </script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .atm {
+            background: #fff;
+            padding: 25px;
+            width: 330px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+        .hidden { display: none; }
+        pre {
+            background: #eee;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="atm">
+    <h2>ATM System</h2>
+
+    <div id="login">
+        <input id="account" placeholder="Account Number">
+        <input id="pin" type="password" placeholder="PIN">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <div id="transaction" class="hidden">
+        <input id="amount" type="number" placeholder="Amount">
+        <button onclick="withdraw()">Withdraw</button>
+        <button onclick="deposit()">Deposit</button>
+    </div>
+
+    <div id="receipt" class="hidden">
+        <h3>Receipt</h3>
+        <pre id="receiptText"></pre>
+    </div>
+</div>
+
+<script src="atm.js"></script>
+</body>
+</html>
